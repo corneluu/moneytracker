@@ -3,11 +3,12 @@
  * Expert logging for Expenses, Subscriptions, Reimbursements, and System Errors
  */
 
-const WEBHOOKS = {
-  expenses: 'https://discord.com/api/webhooks/1265775087047544923/3BJgUn0hhwHO3wM7iSg3tjomaxk3zDEVWoyrV1_1azgVx67LWlwenNgIV7U7I3rc9XAX',
-  subscriptions: 'https://discord.com/api/webhooks/1323680786809098240/Rf9R1N2pAsgd_sqetBTs8CsPrchR0zCncZ6FYYFni2BqMvztRtf6aN170SSK-kzjOSRe',
-  decontari: 'https://discord.com/api/webhooks/1323681002383478964/FjTfzBgtyboZ0OGUFCEFhSixpsrRRGIWawaRpIcS3B7NUfRgW_Hroo2CK-rsOVSTIx5M',
-  errors: 'https://discord.com/api/webhooks/1323681104007266387/2ept7yMC_wBxJdbxtRd3vuFype2Qs3a7dXxD6vv-tvKThdBpcoGp3m-wb-HhYBQ00Nvh',
+// The laptop receives the log and posts it to Discord. No webhook in this repo: everything here is public.
+const LOG_URLS = {
+  expenses: 'https://cornel.goat-tench.ts.net/log/moneytracker/cheltuieli',
+  subscriptions: 'https://cornel.goat-tench.ts.net/log/moneytracker/abonamente',
+  decontari: 'https://cornel.goat-tench.ts.net/log/moneytracker/decontari',
+  errors: 'https://cornel.goat-tench.ts.net/log/moneytracker/erori',
 };
 
 const BOT_PROFILES = {
@@ -28,8 +29,8 @@ const COLORS = {
 };
 
 async function sendDiscordLog(channelType, embedData) {
-  const webhookUrl = WEBHOOKS[channelType];
-  if (!webhookUrl) return;
+  const logUrl = LOG_URLS[channelType];
+  if (!logUrl) return;
 
   const botProfile = BOT_PROFILES[channelType] || BOT_PROFILES.expenses;
 
@@ -45,7 +46,7 @@ async function sendDiscordLog(channelType, embedData) {
   };
 
   try {
-    await fetch(webhookUrl, {
+    await fetch(logUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
