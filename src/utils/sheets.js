@@ -1,7 +1,6 @@
 import { logSystemError } from './discordLogger.js';
 
 const DEFAULT_SHEET_ID = import.meta.env.VITE_SHEET_ID || '';
-const API_KEY = import.meta.env.VITE_API_KEY || '';
 
 function getSheetKey(userEmail) {
   if (userEmail && typeof userEmail === 'string') {
@@ -128,7 +127,6 @@ function buildUrl(path, params = {}) {
   // If path is full URL (like creating new spreadsheet)
   if (path.startsWith('https://')) {
     const fullUrl = new URL(path);
-    if (!oauthToken && API_KEY) fullUrl.searchParams.set('key', API_KEY);
     Object.entries(params).forEach(([k, v]) => {
       if (v !== undefined && v !== null) fullUrl.searchParams.set(k, v);
     });
@@ -142,9 +140,6 @@ function buildUrl(path, params = {}) {
   
   const url = new URL(`${base}${finalPath}`);
   
-  if (!oauthToken && API_KEY) {
-    url.searchParams.set('key', API_KEY);
-  }
   Object.entries(params).forEach(([k, v]) => {
     if (v !== undefined && v !== null) {
       url.searchParams.set(k, v);
